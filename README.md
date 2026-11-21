@@ -8,7 +8,7 @@ A minimal Chrome extension using Manifest v3 that lets you right-click on select
 
 ## Features
 
-- **Quick Access**: Simply highlight text, right-click, and select “Check for Sarcasm” to get instant feedback.
+- **Quick Access**: Simply highlight text, right-click, and select “Is this sarcasm?” to get instant feedback.
 - **API-Integrated**: Utilizes the Sarcasm Detection API for real-time predictions.
 - **Manifest V3 Compliant**: Built with the latest Chrome extension architecture.
 
@@ -22,7 +22,7 @@ A minimal Chrome extension using Manifest v3 that lets you right-click on select
 ## Usage
 
 1. Highlight any text on a webpage.
-2. Right-click and select **Check for Sarcasm** from the context menu.
+2. Right-click and select **Is this sarcasm?** from the context menu.
 3. A notification will display the sarcasm prediction.
 
 ## Tech Stack

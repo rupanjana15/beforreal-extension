@@ -3,7 +3,7 @@
     "name": "Sarcasm Detector",
     "version": "1.1",
     "description": "Detect sarcasm in selected text",
-    "permissions": ["contextMenus", "tabs", "https://sarcasmai.com/*"],
+    "permissions": ["contextMenus"],
     "host_permissions": ["https://sarcasmai.com/*"],
     "background": {
       "service_worker": "background.js"

@@ -11,6 +11,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         resultIcon = "🤔";
       }
       showSarcasmPopup(resultText, resultIcon);
+    } else if (message.type === "sarcasm-error") {
+      showSarcasmPopup("Couldn't check that right now. Please try again.", "⚠️");
     }
   });
   
@@ -33,4 +35,4 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     }, 3000);
   }
   
- 
+ 
