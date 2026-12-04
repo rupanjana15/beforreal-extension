@@ -35,5 +35,9 @@ async function checkSarcasm(text) {
     throw new Error(`Sarcasm API responded with ${response.status}`);
   }
   const data = await response.json();
+  // Don't silently treat a malformed payload as "not sarcasm".
+  if (typeof data?.sarcasm !== "boolean") {
+    throw new Error("Sarcasm API returned an unexpected response");
+  }
   return data.sarcasm;
 }
