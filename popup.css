@@ -2,6 +2,7 @@
 
 .sarcasm-popup {
   position: fixed;
+  z-index: 2147483647;
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);

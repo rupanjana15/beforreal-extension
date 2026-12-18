@@ -17,22 +17,30 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   });
   
   function showSarcasmPopup(text, icon) {
+    // Replace any popup still on screen so repeated checks don't stack.
+    document.querySelectorAll(".sarcasm-popup").forEach((el) => el.remove());
+
     const popup = document.createElement("div");
     popup.classList.add("sarcasm-popup");
-    popup.innerHTML = `
-      <div class="sarcasm-popup-content">
-        <span class="sarcasm-popup-icon">${icon}</span>
-        <span class="sarcasm-popup-text">${text}</span>
-      </div>
-    `;
+    popup.setAttribute("role", "status");
+    popup.setAttribute("aria-live", "polite");
+
+    const content = document.createElement("div");
+    content.classList.add("sarcasm-popup-content");
+    const iconEl = document.createElement("span");
+    iconEl.classList.add("sarcasm-popup-icon");
+    iconEl.textContent = icon;
+    const textEl = document.createElement("span");
+    textEl.classList.add("sarcasm-popup-text");
+    textEl.textContent = text;
+    content.append(iconEl, textEl);
+    popup.appendChild(content);
     document.body.appendChild(popup);
-  
+
     setTimeout(() => {
       popup.classList.add("sarcasm-popup-fade-out");
-      popup.addEventListener("transitionend", () => {
-        popup.remove();
-      });
+      popup.addEventListener("transitionend", () => popup.remove());
+      // Fallback in case the transition never fires (e.g. background tab).
+      setTimeout(() => popup.remove(), 500);
     }, 3000);
   }
-  
- 
